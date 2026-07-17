@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initシンプルTODOLIST
+    ial-scale=1.0">
+    <title>MY TO DO LIST</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="p-4 mx-auto bg-white rounded-lg w-full h-full px-10 py-8">
+ 
+<h1 class="font-bold text-4xl text-center">シンプルTODOLIST</h1>
+
+<label for="TODO-INPUT" class="text-lg mx-auto block text-center">↓下記に入力してねん！</label>
+ 
+<div class="flex gap-1 xl:gap-5 justify-center items-center w-full m-1 md:px-[15%] mt-8">
+<input id="TODO-INPUT"  placeholder="EX)お風呂に入ろ"  class="w-[70%] md:flex-1 border border-gray-200 py-2 px-2 md:py-5  md:px-3 rounded-lg">
+<button  id="button" class="text-white bg-blue-300  p-1 md:py-5 md:px-2 rounded-lg w-[20%] md:w-24 text-xs md:text-lg">決定
+</button>
+</div>
+
+<div id="questiontime" class="flex flex-col justify-center p-5 mt-5">
+<p id="attention" class="font-bold text-xl md:text-3xl text-center  my-4"></p>
+<div class="flex justify-center items-center">
+    <div id="output" class="text-xs md:text-xl shadow border border-2 px-10 py-4 w-[90%] md:w-[60%] text-center hidden"></div>
+</div>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-5">
+    <div id=redButton class="text-red-500 font-bold bg-red-200 rounded-lg text-center text-lg border border-red-300 border-4">緊急</div>
+    <div id=yellowButton class="text-yellow-500 font-bold  bg-yellow-100 rounded-lg text-center text-lg border border-yellow-300 border-4">急ぎ</div>
+    <div id=blueButton class="text-blue-500  font-bold bg-blue-200 rounded-lg text-center text-lg border border-blue-300 border-4">必要</div>
+    <div id=greenButton class="text-green-500 font-bold bg-green-200 rounded-lg text-center text-lg border border-green-300 border-4">時間あれば</div>
+</div>
+
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-5 my-5">
+
+<div class="shadow bg-red-100 p-5">
+<p class="text-red-500 font-bold inline-block">緊急</p>   
+<ul id="TODO-LISTred" class="space-y-2"></ul>
+</div>
+
+<div class="shadow bg-yellow-100 p-5">
+<p class="text-yellow-500 font-bold ">急ぎ</p> 
+<ul id="TODO-LISTyellow" class="space-y-2"></ul>
+</div>
+
+<div class="shadow bg-blue-100 p-5">
+<p class="text-blue-500 font-bold">必要</p> 
+<ul id="TODO-LISTblue" class="space-y-2"></ul>
+</div>
+
+<div class="shadow bg-green-100 p-5">
+<p class="text-green-500 font-bold">時間があれば</p> 
+<ul id="TODO-LISTgreen" class="space-y-2"></ul>
+</div>
+
+<div id="overlay" class="hidden">
+    <div id="">
+
+</div>
+
+<script>
+    const input=document.querySelector("#TODO-INPUT");
+    const button=document.querySelector("#button");
+    const attention=document.querySelector("#attention");
+    const output=document.querySelector("#output");
+    const redButton=document.querySelector("#redButton");
+    const yellowButton=document.querySelector("#yellowButton");
+    const blueButton=document.querySelector("#blueButton");
+    const greenButton=document.querySelector("#greenButton");
+    const list1=document.querySelector("#TODO-LISTred");
+    const list2=document.querySelector("#TODO-LISTyellow");
+    const list3=document.querySelector("#TODO-LISTblue");
+    const list4=document.querySelector("#TODO-LISTgreen");
+    
+   
+    button.addEventListener("click" , () => {
+        const text = input.value;
+        console.log("クリックされた！");
+        if(text===""){
+            return;
+        }
+        attention.textContent="現在の重要度を教えてね！"
+         output.classList.remove("hidden");
+        output.textContent = "仮TODO：" + text;
+    });
+
+    redButton.addEventListener("click" , () => {
+        const text = input.value;
+        console.log("redクリックされた");
+        output.classList.add("hidden");
+        if(text===""){
+            return;
+        }
+
+    output.textContent="";
+    attention.textContent="";
+    const red = document.createElement("li");
+    red.className = "gap-2  mt-2 my-2 shadow flex justify-between px-2 py-2";
+
+    const redspan = document.createElement("span");
+    redspan.textContent ="・" + text;
+    redspan.className ="text-xs md:text-lg text-gray-700 font-bold";
+    
+    const redelete = document.createElement("button");
+    redelete.textContent= "削除";
+    redelete.className = "text-xs md:text-sm rounded-lg bg-gray-200 shadow";
+
+    redelete.addEventListener("click" , () => {
+    red.remove();
+    })
+
+    const redoneButton = document.createElement("button");
+    redoneButton.textContent = "完了"
+    redoneButton . className = "text-xs md:text-sm rounded-lg bg-red-200 shadow";
+
+    redoneButton.addEventListener("click" , () => {
+    redspan.classList.toggle("line-through")
+    redspan.classList.toggle("text-gray-400")
+    })
+
+    
+
+    red.appendChild (redspan);
+    red.appendChild(redelete);
+    red.appendChild (redoneButton);
+    list1.appendChild(red);
+    
+    input.value="";
+    output.textContent="";
+    attention.textContent="";
+    })
+
+    
+    yellowButton.addEventListener("click" , () => {
+        const text = input.value;
+        console.log("yellowクリックされた");
+        output.classList.add("hidden");
+        if(text===""){
+            return;
+        }
+    const yellow = document.createElement("li");
+    yellow.className = "gap-2  mt-2 my-2 shadow flex justify-between px-2 py-2";
+
+    const yellowspan = document.createElement("span");
+    yellowspan.textContent ="・" + text;
+    yellowspan.className ="text-xs md:text-lg text-gray-700 font-bold";
+
+    const yedoneButton = document.createElement("button");
+    yedoneButton.textContent = "完了"
+    yedoneButton . className = "text-xs md:text-sm rounded-lg bg-yellow-200 shadow";
+
+    const yellowdelete = document.createElement("button");
+    yellowdelete.textContent= "削除";
+    yellowdelete.className = "text-xs md:text-sm rounded-lg bg-gray-200 shadow";
+
+    yellowdelete.addEventListener("click" , () => {
+    yellow.remove();
+    })
+
+    yedoneButton.addEventListener("click" , () => {
+    yellowspan.classList.toggle("line-through");
+    yellowspan.classList.toggle("text-gray-400");
+    })
+
+    yellow.appendChild (yellowspan);
+    yellow.appendChild(yellowdelete);
+    yellow.appendChild (yedoneButton);
+    list2.appendChild(yellow);
+    
+    input.value="";
+    output.textContent="";
+    attention.textContent="";
+    })
+
+   
+    blueButton.addEventListener("click" , () => {
+        const text = input.value;
+        console.log("blueクリックされた");
+        output.classList.add("hidden");
+        if(text===""){
+            return;
+        }
+    const blue = document.createElement("li");
+    blue.className = "gap-2  mt-2 my-2 shadow flex justify-between px-2 py-2";
+
+    const bluespan = document.createElement("span");
+    bluespan.textContent ="・" + text;
+    bluespan.className ="text-xs md:text-lg text-gray-700 font-bold";
+
+    const bluedelete = document.createElement("button");
+    bluedelete.textContent= "削除";
+    bluedelete.className = "text-xs md:text-sm rounded-lg bg-gray-200 shadow";
+
+    bluedelete.addEventListener("click" , () => {
+    blue.remove();
+    })
+
+    const bluedoneButton = document.createElement("button");
+    bluedoneButton.textContent = "完了"
+    bluedoneButton . className = "text-xs md:text-sm rounded-lg bg-blue-200 shadow";
+
+    bluedoneButton.addEventListener("click" , () => {
+    bluespan.classList.toggle("line-through")
+    bluespan.classList.toggle("text-gray-400")
+    })
+
+    blue.appendChild (bluespan);
+    blue.appendChild(bluedelete);
+    blue.appendChild (bluedoneButton);
+    list3.appendChild(blue);
+    
+    input.value="";
+    output.textContent="";
+    attention.textContent="";
+    })
+
+    
+    greenButton.addEventListener("click" , () => {
+        const text = input.value;
+        console.log("greenクリックされた");
+        output.classList.add("hidden");
+        if(text===""){
+            return;
+        }
+    const green = document.createElement("li");
+    green.className = "m-1 p-1 md:gap-2  md:mt-2 md:my-2 shadow flex justify-between md:px-2 md:py-2";
+
+    const greenspan = document.createElement("span");
+    greenspan.textContent ="・" + text;
+    greenspan.className ="text-xs md:text-lg text-gray-700 font-bold";
+
+    const greendelete = document.createElement("button");
+    greendelete.textContent= "削除";
+    greendelete.className = "text-xs md:text-sm rounded-lg bg-gray-200 shadow";
+
+    greendelete.addEventListener("click" , () => {
+    green.remove();
+    })
+
+    const greendoneButton = document.createElement("button");
+    greendoneButton.textContent = "完了"
+    greendoneButton . className = "text-xs md:text-sm rounded-lg bg-green-200 shadow";
+
+    greendoneButton.addEventListener("click" , () => {
+    greenspan.classList.toggle("line-through");
+    greenspan.classList.toggle("text-gray-400");
+    })
+
+    green.appendChild (greenspan);
+    green.appendChild(greendelete);
+    green.appendChild (greendoneButton);
+    list4.appendChild(green);
+    
+    input.value="";
+    output.textContent="";
+    attention.textContent="";
+    })
+
+
+   
+    </script>
+    
+
+    
+</body>
+</html>
